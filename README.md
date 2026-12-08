@@ -1,5 +1,10 @@
 # Agent Office
 
+> [!NOTE]
+> 這是個人開發、自用的小工具，與其他名稱相同或相近的「Agent Office」專案、產品或服務都沒有關係。不提供支援，也不保證之後的版本相容。
+>
+> A personal tool for my own use. Not affiliated with any other project, product or service named "Agent Office". No support or compatibility guarantees.
+
 Windows 上的 Claude Code 監看工具：在系統匣列出目前運作中的 Claude Code session 與 subagent，以及它們的狀態（執行中、等你回應、等候背景工作、閒置、失聯）。資料只來自 Claude Code hook，不送指令、不中止 agent。
 
 本 repo 只放發行檔。
