@@ -1,53 +1,63 @@
 # Agent Office
 
+**English** | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
 > [!NOTE]
-> 這是個人開發、自用的小工具，與其他名稱相同或相近的「Agent Office」專案、產品或服務都沒有關係。不提供支援，也不保證之後的版本相容。
->
 > A personal tool for my own use. Not affiliated with any other project, product or service named "Agent Office". No support or compatibility guarantees.
 
-Windows 上的 Claude Code 監看工具：在系統匣列出目前運作中的 Claude Code session 與 subagent，以及它們的狀態（執行中、等你回應、等候背景工作、閒置、失聯）。資料只來自 Claude Code hook，不送指令、不中止 agent。
+A Claude Code monitor for Windows: it lists every Claude Code session and subagent running right now in the system tray, with its state (running, waiting for you, waiting on background work, idle, stale). It only reads Claude Code hooks. It never sends commands to Claude or stops an agent.
 
-本 repo 只放發行檔。
+This repository contains release builds only.
 
-## 安裝
+<p>
+  <img src="images/panel-en.png" alt="Tray panel" width="400">
+  <img src="images/dashboard-en.png" alt="Dashboard" width="330">
+</p>
 
-1. 到 [Releases](https://github.com/stsilvester/agent-office/releases/latest) 下載 `agent-office-X.Y.Z-windows-x64.zip`。
-2. 解壓後雙擊 `agent-office.exe`：以預設選項安裝（登入時自動啟動），結束前會停住讓你看結果。
-   也可以在終端機執行 `agent-office.exe install`。
-3. 解壓的資料夾之後可以刪掉；程式裝在 `%USERPROFILE%\.agent-office\`。
+*The tray panel (left) and the dashboard (right). Sample data.*
 
-需求：Windows 11（完整儀表板用 WebView2，Windows 11 內建；沒有時改開瀏覽器）。不需要管理員權限。
+## Install
 
-## 更新
+1. Download `agent-office-X.Y.Z-windows-x64.zip` from [Releases](https://github.com/stsilvester/agent-office/releases/latest).
+2. Unzip it and double-click `agent-office.exe`. It installs with the default options (start at sign-in) and waits so you can read the result.
+   You can also run `agent-office.exe install` from a terminal.
+3. You can delete the unzipped folder afterwards. The program is installed to `%USERPROFILE%\.agent-office\`.
 
-v0.7.0 起內建自動更新：
+Requirements: Windows 11 (the full dashboard uses WebView2, built into Windows 11; without it the dashboard opens in your browser). No administrator rights needed.
 
-- 托盤啟動約 1 分鐘後檢查一次新版（右鍵選單「啟動時檢查更新」可關閉），有新版只通知，你在托盤選單點「更新到 vX.Y.Z…」才安裝。
-- 也可以在終端機執行 `%USERPROFILE%\.agent-office\agent-office.cmd update`（`--check` 只查、`--rollback` 回到上一版）。
-- 更新會保留原本的自動啟動與 hook 設定；新版起不來時自動換回上一版。
+## Language
 
-檢查更新只連 `github.com` 上的這個 repo，不需要任何帳號或權杖。
+The tray menu, panel, notifications and dashboard are available in English, Traditional Chinese, Simplified Chinese and Japanese. They follow your Windows display language by default; change it from the tray menu under "語言 / Language". Terminal command output is currently in Traditional Chinese only.
 
-## 驗證
+## Updates
 
-- 每個 release 附 `SHA256SUMS.txt`。
-- 自動更新使用的 `latest.json` 以 ECDSA P-256 簽章（`latest.json.sig`），程式只接受內嵌公鑰驗得過、且版本比目前新的清單，再逐一比對下載檔的大小與 SHA-256。
+- About a minute after the tray starts, it checks for a new version once (turn this off with "Check for updates at startup" in the tray menu). When there is one, you get a notification: click it and choose "Yes", or choose "Update to vX.Y.Z…" in the tray menu.
+- Turn on "Install updates automatically" in the tray menu (off by default) to install new versions as soon as they are found.
+- From a terminal: `%USERPROFILE%\.agent-office\agent-office.cmd update` (`--check` only checks, `--rollback` goes back to the previous version).
+- Updates keep your start-at-sign-in setting and hook options. If the new version fails to start, the previous one is put back automatically.
 
-## 防毒軟體
+Checking for updates only contacts this repository on `github.com`. No account or token is needed.
 
-執行檔沒有程式碼簽章。Avast 等防毒軟體的 CyberCapture 可能會攔下新版 exe 的第一次執行並送雲端分析（通常數小時內完成）：
+## Verification
 
-- 手動下載的 `agent-office.exe` 被攔時，可等分析結果，或選擇「仍要開啟」後**再執行一次**（選「仍要開啟」時防毒軟體會不帶參數重新啟動程式）。
-- 自動更新會先在暫存區試跑新版，被攔就不換檔，通知「更新等候防毒檢查」，稍後從托盤選單重試即可，不會弄壞正在使用的版本。
-- 想避免每次更新都等分析，可把 `%USERPROFILE%\.agent-office\` 加入防毒軟體的例外（選用）。
+- Every release includes `SHA256SUMS.txt`.
+- The `latest.json` manifest used by updates is signed with ECDSA P-256 (`latest.json.sig`). The program only accepts a manifest that verifies against its built-in public keys and names a newer version, then checks each downloaded file's size and SHA-256.
 
-## 移除
+## Antivirus
 
+The executables are not code-signed. Antivirus software such as Avast (CyberCapture) may hold a new exe the first time it runs and send it for cloud analysis, which usually finishes within a few hours:
+
+- If the `agent-office.exe` you downloaded is held, wait for the result, or choose "Run anyway" and **run it once more** (with "Run anyway" the antivirus restarts the program without its command-line arguments).
+- Updates first test-run the new version in a staging folder. If it is held, nothing is replaced and a notification tells you the update is waiting on the antivirus check; retry later from the notification or the tray menu. The version you are using is never broken.
+- To avoid the wait on every update, you can add `%USERPROFILE%\.agent-office\` to your antivirus exclusions (optional).
+
+## Uninstall
+
+```text
+%USERPROFILE%\.agent-office\agent-office.cmd uninstall          remove the hooks and start-at-sign-in
+%USERPROFILE%\.agent-office\agent-office.cmd uninstall --purge  also delete the program and its data
 ```
-%USERPROFILE%\.agent-office\agent-office.cmd uninstall          移除 hook 與自動啟動
-%USERPROFILE%\.agent-office\agent-office.cmd uninstall --purge  另外刪除程式與暫存資料
-```
 
-## 支持
+## Support
 
-如果這個工具對你有幫助，歡迎在 [Patreon](https://patreon.com/stsilvester) 支持我。
+If this tool helps you, you can support me on [Patreon](https://patreon.com/stsilvester).
