@@ -47,3 +47,7 @@ v0.7.0 起內建自動更新：
 %USERPROFILE%\.agent-office\agent-office.cmd uninstall          移除 hook 與自動啟動
 %USERPROFILE%\.agent-office\agent-office.cmd uninstall --purge  另外刪除程式與暫存資料
 ```
+
+## 支持
+
+如果這個工具對你有幫助，歡迎在 [Patreon](https://patreon.com/stsilvester) 支持我。
