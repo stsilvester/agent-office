@@ -5,7 +5,7 @@
 > [!NOTE]
 > A personal tool for my own use. Not affiliated with any other project, product or service named "Agent Office". No support or compatibility guarantees.
 
-A Claude Code monitor for Windows: it lists every Claude Code session and subagent running right now in the system tray, with its state (running, waiting for you, waiting on background work, idle, stale). It only reads Claude Code hooks. It never sends commands to Claude or stops an agent.
+A Claude Code monitor for Windows: it lists every Claude Code session and subagent running right now in the system tray, with its state (running, waiting for you, waiting on background work, idle, interrupted, stale). It also shows how much of your plan usage is left. Session states come from Claude Code hooks and the session files Claude Code keeps on this computer. It never sends commands to Claude or stops an agent.
 
 This repository contains release builds only.
 
@@ -28,6 +28,10 @@ Requirements: Windows 11 (the full dashboard uses WebView2, built into Windows 1
 ## Language
 
 The tray menu, panel, notifications and dashboard are available in English, Traditional Chinese, Simplified Chinese and Japanese. They follow your Windows display language by default; change it from the tray menu under "語言 / Language". Terminal command output is currently in Traditional Chinese only.
+
+## Plan usage
+
+The panel and the dashboard show how much of your plan's limits is left and when they reset. The numbers come from the copy Claude Code keeps in `~/.claude.json`. When you open the panel or look at the dashboard and that copy is older than 5 minutes, Agent Office runs your installed `claude.exe` once in the background to renew it. No prompt is sent and nothing is charged. Agent Office does not read your sign-in token and does not contact Anthropic itself. Turn it off with "Show plan usage" in the tray menu.
 
 ## Updates
 
