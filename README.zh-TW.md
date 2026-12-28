@@ -5,7 +5,7 @@
 > [!NOTE]
 > 這是個人開發、自用的小工具，與其他名稱相同或相近的「Agent Office」專案、產品或服務都沒有關係。不提供支援，也不保證之後的版本相容。
 
-Windows 上的 Claude Code 監看工具：在系統匣列出目前運作中的 Claude Code session 與 subagent，以及它們的狀態（執行中、等你回應、等候背景工作、閒置、失聯）。資料只來自 Claude Code hook，不送指令、不中止 agent。
+Windows 上的 Claude Code 監看工具：在系統匣列出目前運作中的 Claude Code session 與 subagent，以及它們的狀態（執行中、等你回應、等候背景工作、閒置、已中斷、失聯）。也顯示方案的剩餘用量。session 狀態來自 Claude Code hook 與它存在本機的 session 登錄檔，不送指令、不中止 agent。
 
 本 repo 只放發行檔。
 
@@ -28,6 +28,10 @@ Windows 上的 Claude Code 監看工具：在系統匣列出目前運作中的 C
 ## 介面語言
 
 托盤選單、小面板、通知與儀表板支援繁體中文、English、简体中文、日本語，預設跟隨 Windows 的介面語言；可從托盤右鍵選單「語言 / Language」切換。終端機指令的輸出目前只有繁體中文。
+
+## 剩餘用量
+
+小面板與儀表板會顯示方案各項限制的剩餘百分比與重置時間。數字取自 Claude Code 存在 `~/.claude.json` 的快取；打開小面板或查看儀表板時，若快取超過 5 分鐘，會在背景執行一次你已安裝的 `claude.exe` 來更新，不送提問、不產生費用。Agent Office 不讀登入權杖，也不自己連 Anthropic。可從托盤右鍵選單「顯示用量」關閉。
 
 ## 更新
 
